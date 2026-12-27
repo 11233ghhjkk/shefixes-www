@@ -1,0 +1,53 @@
+name: Publish www.shefixes.space
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '27 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: shefixes-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      publish: ${{ steps.sync.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: 11233ghhjkk/shefixes
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - id: sync
+        run: |
+          sed -i 's|https://11233ghhjkk.github.io/shefixes/|https://www.shefixes.space/|g' web/index.html build.mjs
+          grep -Fq 'https://www.shefixes.space/' web/index.html
+          grep -Fq "const url='https://www.shefixes.space/'" build.mjs
+          node build.mjs
+      - if: steps.sync.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ steps.sync.outputs.directory }}
+          retention-days: 1
+  deploy:
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Publish public map
+        id: pages
+        uses: actions/deploy-pages@v4
