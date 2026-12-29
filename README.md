@@ -1,6 +1,6 @@
 # 她在修 · 全国女工地图
 
-[www.shefixes.space](https://www.shefixes.space/) 和 [GitHub 备用入口](https://11233ghhjkk.github.io/shefixes/) 共用[同一份公开地图代码](https://github.com/11233ghhjkk/shefixes)。地图免费查询，公益收录。
+[www.shefixes.space](https://www.shefixes.space/) 和 [GitHub 备用入口](https://11233ghhjkk.github.io/shefixes/) 共用[同一份公开地图代码](https://github.com/11233ghhjkk/shefixes)。全国图按省级行政区统计，点击数字展开城市，再点城市数字查看名录。同一账号在同省服务多个城市时，省内只计一次。地图免费查询，公益收录。
 
 首选网址为 [https://www.shefixes.space/](https://www.shefixes.space/)。按城市查找女性维修师傅时，首页会列出名录已覆盖的城市。搜索引擎可通过[站点地图](https://www.shefixes.space/sitemap.xml)发现首页。
 
