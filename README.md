@@ -2,5 +2,7 @@
 
 [www.shefixes.space](https://www.shefixes.space/) 和 [GitHub 备用入口](https://11233ghhjkk.github.io/shefixes/) 共用[同一份公开地图代码](https://github.com/11233ghhjkk/shefixes)。地图免费查询，公益收录。
 
+首选网址为 [https://www.shefixes.space/](https://www.shefixes.space/)。按城市查找女性维修师傅时，首页会列出名录已覆盖的城市。搜索引擎可通过[站点地图](https://www.shefixes.space/sitemap.xml)发现首页。
+
 这个仓库仅负责 www 域名的发布。GitHub Actions 每小时检查一次原站公开名录，有变化时重新生成静态页面。公开地图、头像和资料卡随页面一起托管。请在地图里推荐师傅或提交纠错，避免把个人信息写入公开代码或讨论区。
 
